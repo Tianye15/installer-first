@@ -26,32 +26,36 @@
 - [x] 安装器界面规范 v0.1
 - [x] AI Skill：`game-mod-installer-builder`（含 `pack-mod.ps1` 打包校验）
 - [x] 最小示例包 `examples/sample-mod`
-- [ ] 仓库 README 英文版 / 英文 Manifesto（对外传播用）
+- [x] 仓库 README 英文版 / 英文 Manifesto
 
-## v0.2 统一模板
+## v0.2 统一模板（已完成初版）
 
-- [ ] 把《咒语旅团》C# WinForms 安装器抽成通用模板：游戏常量全部来自 `game.profile.json`
-- [ ] 模板自带：白名单校验、staging、备份、哈希卸载、依赖检查、SharedDir 同步、清理规则
-- [ ] 模板自带单元/沙盒测试（假游戏目录 31 项同款）
+- [x] 把《咒语旅团》C# WinForms 安装器抽成通用模板：游戏常量全部来自 `game.profile.json`（`templates/dotnet-winforms/`）
+- [x] 模板自带：白名单校验、staging、备份、哈希卸载、依赖检查、SharedDir 同步、清理规则、覆盖模式还原
+- [x] 模板自带沙盒测试（`tests/InstallerTemplate.Tests`，31 项）
 - [ ] `pack-mod.ps1` 通用化：读取 `game.profile.json` 默认白名单，可选把目录直接打成 zip
-- [ ] 文档：5 分钟给新游戏套模板的教程
+- [x] 文档：5 分钟给新游戏套模板的教程（`templates/dotnet-winforms/README.md`）
 
-## v0.3 安装器模板第二实现 / 跨平台
+## v0.3 模板增强 / 平台对接
 
+- [ ] 安装器模板增加无界面模式：`--headless --check/--install-all/--uninstall-all/--health --deep/--restore-overlay --json`（契约见 `docs/PLATFORM_DESIGN.md`）
+- [ ] 操作日志先行 + 中途崩溃自动回滚（参考 BestaFera 的日志设计）
+- [ ] 首次改动前记录游戏目录白名单基线（`snapshots/基线.json`），用于卸载后比对
 - [ ] 评估 Python / Tauri 版本，覆盖非 Windows 或不想装 .NET 的场景
 - [ ] 统一 `installed.json` 跨实现兼容
-- [ ] 操作日志先行 + 中途崩溃自动回滚（参考 BestaFera 的日志设计）
 
-## v0.4 管理平台（Hub）
+## v0.4 管理平台（Hub，设计见 `docs/PLATFORM_DESIGN.md`）
 
-- [ ] Hub 扫描本机各游戏目录下的安装器注册信息（或统一数据目录 `%LOCALAPPDATA%\InstallerFirst\games\<id>\`）
-- [ ] 一个列表查看所有游戏：安装器版本、已装包数量、账本完整性（哈希抽检）、备份数量
-- [ ] 一键操作：打开某游戏安装器 / 重新校验文件完整性 / 一键回滚全部
-- [ ] 游戏更新检测：核对账本哈希，提示哪些文件被游戏更新覆盖、需要重装包建立新账本
+- [ ] Hub 扫描 `%LOCALAPPDATA%\InstallerFirst\games\<id>\`（或 exe 同目录实例），显示安装器版本、已装包数量、账本完整性、备份数量
+- [ ] 启动编排：Hub → 调起专属安装器检查/更新 → 启动游戏；游戏退出后可选还原覆盖模式文件
+- [ ] 一键操作：重新校验文件完整性 / 一键更新全部 / 依赖逆序卸载全部并还原 / 卸载后与基线比对 / 移除安装器（保留退路）
+- [ ] 游戏更新检测：核对账本哈希，提示哪些文件被游戏更新覆盖、需要重新应用
+- [ ] 外部管理器适配器（MO2 / r2modman / Gale / GMM / Vortex）：发现、启动、调用 purge，不复制其复杂逻辑
 - [ ] 平台自身更新与安装器模板更新提示
 
 ## v0.5 生态与分享
 
+- [ ] 发现游戏并自动生成 `game.profile.json` 草案（Steam/GOG/Epic/手动）
 - [ ] 安装包索引（可选远程库）：按游戏列出可安装包、哈希、作者
 - [ ] 导出/导入安装清单（换电脑一键还原某游戏的全部 Mod）
 - [ ] 与既有管理器（GMM / r2modman / MO2）的格式互操作或迁移说明

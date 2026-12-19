@@ -9,6 +9,8 @@
 [![Spec](https://img.shields.io/badge/manifest-schema%202-blue.svg)](schema/manifest.schema.json)
 [![Skill](https://img.shields.io/badge/AI%20Skill-ready-purple.svg)](skills/game-mod-installer-builder/SKILL.md)
 
+[English README](README.en.md)
+
 ---
 
 ## 这个项目解决什么问题
@@ -26,16 +28,18 @@ Mod 圈常见的流程是：看到教程 → 手动往游戏目录拷文件、�
 
 ### 1. 散播理念（现在就在做）
 
-- [docs/MANIFESTO.md](docs/MANIFESTO.md)：为什么是「安装器先行」，以及它的边界（不做什么）。
+- [docs/MANIFESTO.md](docs/MANIFESTO.md)（[English](docs/MANIFESTO.en.md)）：为什么是「安装器先行」，以及它的边界（不做什么）。
 - [docs/COMPARISON.md](docs/COMPARISON.md)：和 Mod Organizer 2、BestaFera、Gloss Mod Manager、r2modman 等项目的对照与致谢。
 - 一份可直接装进 AI Agent 的 Skill：[skills/game-mod-installer-builder](skills/game-mod-installer-builder/SKILL.md)，保证每次「给某游戏做 Mod / 修改器 / 汉化 / 私服补丁」都走同一套安全流程。
 
 ### 2. 规范化界面，逐步汇成一个管理平台（路线图）
 
 - [docs/UI_STANDARD.md](docs/UI_STANDARD.md)：安装器界面规范 v0.1（环境区 / 包列表 / 动作按钮 / 详情 / 状态 / 文案与错误提示）。
+- [docs/PLATFORM_DESIGN.md](docs/PLATFORM_DESIGN.md)：主流 Mod 管理器功能横评 + Installer-First Hub（「管理器的管理器」）设计：平台 → 专属安装器 → 游戏，以及一键安全卸载与基线比对。
 - [docs/PLATFORM_ROADMAP.md](docs/PLATFORM_ROADMAP.md)：从「每个游戏一个安装器」到「一个平台管理所有游戏安装器」的分阶段计划。
 - [schema/manifest.schema.json](schema/manifest.schema.json)：安装包清单 JSON Schema（schema 2）。
 - [schema/game-profile.schema.json](schema/game-profile.schema.json)：游戏适配档案（GameProfile）JSON Schema。
+- [templates/dotnet-winforms](templates/dotnet-winforms/README.md)：**通用 WinForms 安装器模板**（.NET 10）：改一个 `game.profile.json` 就能生成专属安装器，自带 31 项沙盒测试与一键构建脚本。
 
 ## 当前阶段已有内容
 
@@ -44,9 +48,10 @@ Mod 圈常见的流程是：看到教程 → 手动往游戏目录拷文件、�
 ├─ README.md
 ├─ LICENSE
 ├─ docs/
-│  ├─ MANIFESTO.md
+│  ├─ MANIFESTO.md / MANIFESTO.en.md
 │  ├─ COMPARISON.md
 │  ├─ UI_STANDARD.md
+│  ├─ PLATFORM_DESIGN.md
 │  ├─ PLATFORM_ROADMAP.md
 │  └─ MANIFEST_SPEC.md
 ├─ schema/
@@ -54,12 +59,14 @@ Mod 圈常见的流程是：看到教程 → 手动往游戏目录拷文件、�
 │  └─ game-profile.schema.json
 ├─ skills/
 │  └─ game-mod-installer-builder/     可直接安装的 AI Skill（含打包校验脚本）
+├─ templates/
+│  └─ dotnet-winforms/                通用安装器模板（C# WinForms + 31 项沙盒测试）
 ├─ examples/
 │  └─ sample-mod/                     最小示例安装包源文件
-└─ .github/ISSUE_TEMPLATE/            想法 / 游戏适配 / Bug 模板
+└─ .github/ISSUE_TEMPLATE/            想法 / 游戏适配 / 规范问题模板
 ```
 
-> 说明：v0.1 先固化理念、规范、Skill 和示例。参考实现（C# WinForms 单文件安装器）正在通用化整理中，见 Roadmap 的 v0.2。
+> 说明：v0.2 通用模板已可用（`templates/dotnet-winforms/`）；平台壳（Hub）设计与统一 CLI 契约见 [docs/PLATFORM_DESIGN.md](docs/PLATFORM_DESIGN.md)。
 
 ## 快速上手
 

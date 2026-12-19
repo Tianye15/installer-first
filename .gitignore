@@ -5,3 +5,6 @@ out/
 bin/
 obj/
 *.user
+_publish_tmp/
+dist/
+templates/**/game.profile.json
