@@ -1,0 +1,23 @@
+{
+  "installerName": "示例游戏 Mod 安装器",
+  "gameName": "Example Game",
+  "gameExe": "ExampleGame.exe",
+  "gameProcess": "ExampleGame",
+  "steamAppId": "",
+  "steamInstallDir": "Example Game",
+  "toolName": "配套窗口",
+  "toolExe": "Trainer.exe",
+  "toolProcess": "Trainer",
+  "allowedDirs": ["BepInEx/", "dotnet/"],
+  "allowedFiles": ["winhttp.dll", "doorstop_config.ini", ".doorstop_version", "changelog.txt"],
+  "overlayFiles": [],
+  "cleanupPrefixes": ["BepInEx/"],
+  "cleanupRootPatterns": ["preloader_*.log"],
+  "pluginsDirRel": "BepInEx/plugins",
+  "pluginCfgRel": "",
+  "runtimeLabel": "BepInEx 运行环境",
+  "runtimeMarkerRel": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+  "defaultToolDir": "%LOCALAPPDATA%\\ExampleTrainer",
+  "installerDataFallback": "ExampleModInstaller",
+  "steamLaunchUri": ""
+}
