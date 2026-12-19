@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RootNamespace>InstallerFirst</RootNamespace>
+    <InstallerAssemblyName Condition="'$(InstallerAssemblyName)' == ''">InstallerTemplate</InstallerAssemblyName>
+    <AssemblyName>$(InstallerAssemblyName)</AssemblyName>
+    <InstallerTitle Condition="'$(InstallerTitle)' == ''">Mod 安装器</InstallerTitle>
+    <Product>$(InstallerTitle)</Product>
+    <AssemblyTitle>$(InstallerTitle)</AssemblyTitle>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <Version Condition="'$(Version)' == ''">1.0.0</Version>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\InstallerTemplate.Core\InstallerTemplate.Core.csproj" />
+  </ItemGroup>
+</Project>
