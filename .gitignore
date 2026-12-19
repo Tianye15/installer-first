@@ -1,0 +1,7 @@
+out/
+*.zip
+!examples/**/*.zip
+.vs/
+bin/
+obj/
+*.user
