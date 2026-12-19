@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Tianye15/installer-first/main/schema/game-profile.schema.json",
+  "title": "Installer-First Game Profile",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["gameName", "gameExe", "allowedDirs", "allowedFiles"],
+  "properties": {
+    "gameName": { "type": "string", "minLength": 1 },
+    "gameExe": { "type": "string", "description": "Executable file name relative to game root" },
+    "gameProcess": { "type": "string", "description": "Process name without .exe" },
+    "toolProcess": { "type": "string" },
+    "steamAppId": { "type": "string" },
+    "allowedDirs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Whitelisted relative directories ending with /"
+    },
+    "allowedFiles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Whitelisted relative root files"
+    },
+    "overlayFiles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional whitelist entries for overlay mode; must be backed up and restored exactly"
+    },
+    "pluginCfgRel": { "type": "string" },
+    "defaultToolDir": { "type": "string" },
+    "installerDataFallback": { "type": "string" }
+  }
+}
