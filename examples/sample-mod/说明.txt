@@ -1,0 +1,5 @@
+示例安装包（Hello）
+- 只写入 BepInEx/plugins/HelloMod.dll
+- 依赖 bepinex-6-il2cpp
+- 卸载时删除该文件
+用 skills/game-mod-installer-builder/scripts/pack-mod.ps1 校验并打包。

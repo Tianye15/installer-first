@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "id": "example.hello-mod",
+  "name": "示例 Mod（Hello）",
+  "version": "1.0.0",
+  "author": "Installer-First",
+  "description": "最小示例：把一个 DLL 放入 BepInEx/plugins/，卸载时删除；不写游戏本体。",
+  "kind": "mod",
+  "target": "game",
+  "requires": ["bepinex-6-il2cpp"],
+  "files": [
+    { "src": "payload/BepInEx/plugins/HelloMod.dll", "dst": "BepInEx/plugins/HelloMod.dll" }
+  ],
+  "uninstallCleanup": ["BepInEx/plugins/HelloMod.dll"]
+}
