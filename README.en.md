@@ -1,5 +1,7 @@
 # Installer-First
 
+> Large games keep getting bigger, yet the ways to mod them are more scattered than ever: some skip dedicated installers altogether, some install a pile of managers and lose track of what's actually there, and nobody reminds you to leave a way back before you start. AI has made modding easier than ever — and easier to get carried away with. So we're building a manager of mod managers to bring it all under one roof: protect first, and always leave a way back.
+>
 > **Do not touch a game until there is a way back.**
 
 A safety-first practice, reusable AI skill, package/UI specification, and a reference template for building per-game mod installers. The long-term goal is a unified hub for managing all of a game's installers and mods.
